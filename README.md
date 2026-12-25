@@ -1,48 +1,49 @@
-# Stremio Precache (AllDebrid)
+# Stremio Precache
 
 [Français](#français) | [English](#english)
+
+![Interface web](docs/screenshot.png)
 
 ---
 
 ## Français
 
-Script Python autonome avec interface web intégrée pour précharger la bibliothèque Stremio vers AllDebrid. Il prend en charge aussi bien les addons distants que les addons Stremio exécutés en conteneurs Docker locaux sur la même machine.
-Programmé pour être exécuté tous les jours à une heure précise
+Outil Python léger qui prépare vos films et séries dans AllDebrid chaque jour à l'heure choisie. L'objectif est d'offrir un accès immédiat aux flux depuis n'importe quel addon qui lit votre bibliothèque AllDebrid. Il interroge aussi bien des sources distantes que des conteneurs Docker hébergés sur la même machine.
 
-### Fonctionnalités
-- Lecture des titres et des épisodes non vus de la bibliothèque Stremio.
-- Utilisation d'addons Stremio hébergés en conteneurs Docker locaux sur la même machine (ainsi que d'addons distants), avec démarrage étagé (dépendances puis agrégateur type `aiostreams`) avant le scan et arrêt automatique après `30 min` d'inactivité.
-- Ordre de priorité audio configurable (`FR`, `MULTI`, `VOST`, `VO`, `UNKNOWN`) avec détection des packs de saison (`VFF`, `VOF`, `FRA`, `FRE`, `SAISON`, `INTEGRALE`).
-- Tri par nombre de seeders, déclassement des releases basse qualité (`CAM`, `TS`, `TC`, `TELESYNC`, `SCR`, `SAMPLE`) et quarantaine temporaire (`1 h`) sur `MAGNET_PROCESSING_COOLDOWN`.
-- Tri dynamique des addons par latence mesurée, coupe-circuit (`10 min`) après `3` échecs consécutifs sur les addons distants et arrêt immédiat du scan.
-- Base SQLite en mode `WAL`.
+### Points clés
+- Repère les œuvres suivies et les prochains épisodes à voir.
+- Pilote les services Docker locaux (lancement progressif puis extinction après `30 min` sans activité).
+- Classe les pistes audio selon vos préférences et reconnaît les intégrales de saison.
+- Privilégie les torrents actifs, écarte les copies médiocres et met de côté `1 h` les liens en attente chez le débrideur.
+- Classe les sources selon leur réactivité, suspend `10 min` un serveur distant instable après `3` erreurs et stoppe un cycle à la demande.
+- Stockage SQLite `WAL` sauvegardé à `02:55` avec contrôle d'intégrité.
 
-### Installation rapide
-1. Copier `app.py` dans `/opt/stremio-precache/app.py`.
-2. Copier `config.example.json` vers `/opt/stremio-precache/config.json` et renseigner vos identifiants (ainsi que les URLs locales ou distantes de vos addons).
-3. Installer `systemd/stremio-precache.service` dans `/etc/systemd/system/`.
-4. Activer et démarrer le service : `systemctl enable --now stremio-precache.service`.
+### Mise en route
+1. Placer `app.py` dans `/opt/stremio-precache/`.
+2. Dupliquer `config.example.json` en `config.json` avec vos accès et adresses d'addons.
+3. Copier les fichiers du dossier `systemd/` vers `/etc/systemd/system/`.
+4. Lancer `systemctl enable --now stremio-precache.service stremio-precache-backup.timer`.
 
 ---
 
 ## English
 
-Self-hosted Python script with a built-in Web UI to pre-cache Stremio library items on AllDebrid. It supports both remote addons and Stremio addons running in local Docker containers on the same machine.
+Lightweight Python utility with a web dashboard that prepares your Stremio watchlist on AllDebrid on a daily schedule. The goal is fast playback from any addon reading your AllDebrid library. It works with remote endpoints as well as local Docker containers on the same host.
 
-### Features
-- Scans Stremio library items and expands unwatched series episodes.
-- Supports Stremio addons hosted in local Docker containers on the same machine (alongside remote addons), with staged startup (dependencies first, then aggregator such as `aiostreams`) before each scan and automatic shutdown after `30 min` of inactivity.
-- Configurable audio priority order (`FR`, `MULTI`, `VOST`, `VO`, `UNKNOWN`) with season pack detection (`VFF`, `VOF`, `FRA`, `FRE`, `SAISON`, `INTEGRALE`).
-- Sorts candidates by seeder count, demotes low-quality releases (`CAM`, `TS`, `TC`, `TELESYNC`, `SCR`, `SAMPLE`), and quarantines hashes hitting `MAGNET_PROCESSING_COOLDOWN` for `1 h`.
-- Dynamically sorts addons by measured latency, applies a `10 min` circuit breaker after `3` consecutive failures on remote addons, and supports immediate scan cancellation.
-- Uses SQLite in `WAL` mode.
+### Highlights
+- Finds tracked titles and upcoming unwatched episodes.
+- Orchestrates local Docker containers (staged boot and shutdown after `30 min` idle).
+- Applies custom audio priority and detects full-season packs.
+- Prefers seeded torrents, pushes low-grade rips down, and skips cooling hashes for `1 h`.
+- Orders endpoints by response speed, pauses failing remote hosts for `10 min` after `3` errors, and cancels scans right away.
+- Uses `WAL` SQLite storage with a verified `02:55` backup timer.
 
-### Quick start
-1. Copy `app.py` to `/opt/stremio-precache/app.py`.
-2. Copy `config.example.json` to `/opt/stremio-precache/config.json` and fill in your credentials (plus your local or remote addon URLs).
-3. Install `systemd/stremio-precache.service` into `/etc/systemd/system/`.
-4. Enable and start the service: `systemctl enable --now stremio-precache.service`.
+### Setup
+1. Copy `app.py` into `/opt/stremio-precache/`.
+2. Copy `config.example.json` to `config.json` with your keys and addon endpoints.
+3. Place the units from `systemd/` inside `/etc/systemd/system/`.
+4. Run `systemctl enable --now stremio-precache.service stremio-precache-backup.timer`.
 
-## License
+## Licence / License
 
-Released under the [MIT License](LICENSE).
+[MIT](LICENSE)
