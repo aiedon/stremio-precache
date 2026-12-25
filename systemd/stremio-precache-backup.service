@@ -1,0 +1,6 @@
+[Unit]
+Description=Sauvegarde quotidienne SQLite (mode WAL + integrity_check) et config.json de stremio-precache
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -c "import os, shutil, sqlite3; src=sqlite3.connect('/opt/stremio-precache/state.db', timeout=10); dst=sqlite3.connect('/opt/stremio-precache/state.db.bak'); src.backup(dst); chk=dst.execute('PRAGMA integrity_check;').fetchone()[0]; dst.close(); src.close(); assert chk == 'ok', f'integrity_check={chk}'; shutil.copy2('/opt/stremio-precache/config.json', '/opt/stremio-precache/config.json.bak'); os.chmod('/opt/stremio-precache/config.json.bak', 0o600)"
