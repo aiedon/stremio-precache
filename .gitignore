@@ -1,0 +1,11 @@
+config.json
+config.json.bak
+ha_token.env
+state.db
+state.db-*
+state.db.bak
+*.bak
+*.ref
+__pycache__/
+*.py[cod]
+.env

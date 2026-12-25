@@ -1,0 +1,14 @@
+[Unit]
+Description=Stremio Precache Web UI & Sync
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/stremio-precache
+ExecStart=/usr/bin/python3 /opt/stremio-precache/app.py
+Restart=on-failure
+MemoryHigh=256M
+MemoryMax=384M
+
+[Install]
+WantedBy=multi-user.target

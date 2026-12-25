@@ -1,0 +1,13 @@
+{
+  "alldebrid_api_key": "YOUR_ALLDEBRID_API_KEY",
+  "stremio_auth_key": "YOUR_STREMIO_AUTH_KEY",
+  "addon_urls": "http://127.0.0",
+  "daily_scan_time": "03:00",
+  "interval_minutes": 30,
+  "max_items_per_scan": 0,
+  "sources_per_item": 5,
+  "request_delay_seconds": 3.0,
+  "parallel_workers": 3,
+  "batch_pause_seconds": 3.0,
+  "manage_docker": true
+}
