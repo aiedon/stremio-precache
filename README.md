@@ -6,7 +6,7 @@
 
 ## Français
 
-Script Python autonome avec interface web intégrée pour préchauffer la bibliothèque Stremio vers AllDebrid. Il prend en charge aussi bien les addons distants que les addons Stremio exécutés en conteneurs Docker locaux sur la même machine.
+Script Python autonome avec interface web intégrée pour préchargerla bibliothèque Stremio vers AllDebrid. Il prend en charge aussi bien les addons distants que les addons Stremio exécutés en conteneurs Docker locaux sur la même machine.
 
 ### Fonctionnalités
 - Lecture des titres et des épisodes non vus de la bibliothèque Stremio.
