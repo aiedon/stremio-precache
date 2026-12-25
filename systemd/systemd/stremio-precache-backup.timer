@@ -1,0 +1,9 @@
+[Unit]
+Description=Sauvegarde quotidienne stremio-precache a 02:55
+
+[Timer]
+OnCalendar=*-*-* 02:55:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
